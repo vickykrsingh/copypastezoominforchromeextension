@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Copy Paste — Manager</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- ── Upload Screen ── -->
+  <div id="upload-section">
+    <div class="hero">
+      <div class="hero-icon">📋</div>
+      <h1>Excel Copy Paste</h1>
+      <p>Select your Excel file to begin. All changes save directly back to this file in real-time.</p>
+      <button id="open-file-btn" class="primary-btn">📂 Select Existing Excel File</button>
+      <p class="hero-formats">Supports .xlsx, .xls, .csv</p>
+      <button id="create-new-btn" class="primary-btn create-btn">➕ Create New Excel (ZoomInfo)</button>
+      <p class="hero-formats">Creates a new file with default ZoomInfo columns</p>
+    </div>
+  </div>
+
+  <!-- ── Manager Screen ── -->
+  <div id="manager-section" class="hidden">
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="logo">📋</span>
+        <span id="file-name-display" class="file-name"></span>
+        <span id="save-status" class="save-badge saved">Saved ✓</span>
+      </div>
+      <div class="topbar-center" id="subtitle-area">
+        <span id="subtitle" class="subtitle-text">Real-time saving active. Keep this tab open.</span>
+      </div>
+      <div class="topbar-right">
+        <button id="change-file-btn" class="topbar-btn" title="Change file">📂 File</button>
+        <button id="download-btn" class="topbar-btn" title="Download Excel file">⬇️ Download</button>
+        <button id="refresh-btn" class="topbar-btn" title="Re-read from disk (discard unsaved)">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <!-- Action bar -->
+    <div class="actionbar">
+      <div class="actionbar-group">
+        <button id="undo-btn" class="action-btn" title="Undo (⌘Z)" disabled>↩ Undo</button>
+        <div class="sep"></div>
+        <button id="add-row-btn" class="action-btn accent">+ Row</button>
+        <button id="add-col-btn" class="action-btn accent">+ Column</button>
+        <div class="sep"></div>
+        <button id="del-row-btn" class="action-btn danger" title="Delete selected row" disabled>🗑 Row</button>
+        <button id="del-col-btn" class="action-btn danger" title="Delete selected column" disabled>🗑 Column</button>
+        <button id="clear-cell-btn" class="action-btn" title="Clear selected cell" disabled>⌫ Clear</button>
+      </div>
+      <div class="actionbar-group">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search..." spellcheck="false">
+        </div>
+        <button id="bulk-paste-btn" class="action-btn" title="Paste tab-separated clipboard data across cells (⌘V)">📋 Bulk Paste</button>
+        <button id="help-btn" class="action-btn" title="Keyboard shortcuts (?)">⌨️</button>
+        <div class="cell-ref" id="cell-ref">—</div>
+      </div>
+    </div>
+
+    <!-- Formula / value bar -->
+    <div class="valuebar">
+      <label class="valuebar-label">Value</label>
+      <input type="text" id="value-input" class="valuebar-input" placeholder="Select a cell to edit" disabled spellcheck="false">
+    </div>
+
+    <!-- Spreadsheet -->
+    <div id="spreadsheet-container">
+      <table id="spreadsheet">
+        <thead id="spreadsheet-head"></thead>
+        <tbody id="spreadsheet-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="footerbar">
+      <span id="row-count-display">0 rows · 0 columns</span>
+      <span id="cursor-info"></span>
+      <span id="last-action" class="last-action"></span>
+    </div>
+  </div>
+
+  <!-- Context menu -->
+  <div id="ctx-menu" class="ctx-menu hidden">
+    <div class="ctx-item" data-action="edit">✏️ Edit Cell</div>
+    <div class="ctx-item" data-action="clear-cell">⌫ Clear Cell</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" data-action="insert-row-above">↑ Insert Row Above</div>
+    <div class="ctx-item" data-action="insert-row-below">↓ Insert Row Below</div>
+    <div class="ctx-item" data-action="del-row">🗑 Delete Row</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" data-action="insert-col-left">← Insert Column Left</div>
+    <div class="ctx-item" data-action="insert-col-right">→ Insert Column Right</div>
+    <div class="ctx-item" data-action="rename-col">✏️ Rename Column</div>
+    <div class="ctx-item danger" data-action="del-col">🗑 Delete Column</div>
+    <div class="ctx-sep"></div>
+    <div class="ctx-item" data-action="sort-asc">⬆ Sort A → Z</div>
+    <div class="ctx-item" data-action="sort-desc">⬇ Sort Z → A</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="status-bar" class="hidden"></div>
+
+  <script src="libs/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

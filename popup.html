@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Copy Paste</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <h1>📋 Excel Copy Paste</h1>
+    </div>
+
+    <!-- No file loaded -->
+    <div id="no-file-section">
+      <div class="empty-state">
+        <div class="empty-icon">📂</div>
+        <p>No Excel file connected yet.</p>
+        <button id="open-manager" class="primary-btn">Open Excel Manager</button>
+      </div>
+    </div>
+
+    <!-- File loaded -->
+    <div id="file-section" class="hidden">
+      <div class="file-badge">
+        <span class="file-icon">📄</span>
+        <span id="current-file"></span>
+        <span id="row-badge" class="count-badge"></span>
+      </div>
+
+      <div class="section-label">Quick Paste — select text, then click a column:</div>
+      <div id="column-buttons"></div>
+
+      <div class="divider"></div>
+      <button id="auto-paste-btn" class="auto-paste-btn">🔴 Auto-paste OFF</button>
+      <p class="auto-hint" id="auto-hint">When ON, just select text — it auto-fills the next cell</p>
+
+      <div class="divider"></div>
+      <button id="zi-scrape-btn" class="zi-scrape-btn">🔍 ZoomInfo Scraper</button>
+      <p class="auto-hint" id="zi-hint">Open sidebar to scrape contacts from ZoomInfo pages</p>
+
+      <div class="divider"></div>
+      <div class="actions-row">
+        <button id="open-manager-2" class="action-btn">🗂️ Manager</button>
+        <button id="clear-data" class="action-btn danger">🗑️ Reset</button>
+      </div>
+
+      <p class="footer-hint">💡 Select text on any page → right-click → <strong>Send to Excel</strong></p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
